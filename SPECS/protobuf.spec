@@ -14,7 +14,7 @@
 Summary:        Protocol Buffers - Google's data interchange format
 Name:           protobuf
 Version:        3.5.0
-Release:        13%{?dist}
+Release:        15%{?dist}
 License:        BSD
 URL:            https://github.com/google/protobuf
 Source:         https://github.com/google/protobuf/archive/v%{version}%{?rcver}/%{name}-%{version}%{?rcver}.tar.gz
@@ -25,6 +25,7 @@ Source3:        https://github.com/google/googlemock/archive/release-1.7.0.tar.g
 Source4:        https://github.com/google/googletest/archive/release-1.7.0.tar.gz#/googletest-1.7.0.tar.gz
 # Might be upstreamable, but for now temporary workaround
 Patch0:         0001-fix-build-on-s390x.patch
+Patch1:         CVE-2021-22570.rhel-8.patch
 
 BuildRequires:  autoconf
 BuildRequires:  automake
@@ -421,6 +422,9 @@ install -p -m 0644 %{SOURCE2} $RPM_BUILD_ROOT%{emacs_startdir}
 %endif
 
 %changelog
+* Mon Mar 21 2022 Adrian Reber <areber@redhat.com> - 3.5.0-15
+- Applied patch for for CVE-2021-22570 (#2050494)
+
 * Thu May 28 2020 Adrian Reber <areber@redhat.com> - 3.5.0-13
 - Rebuild
 
